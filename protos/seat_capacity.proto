@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+option csharp_namespace = "Scm4394.Capacity.V1";
+
+package scm4394.capacity.v1;
+
+// Service B: Seat Capacity gRPC contract for Training Enrolment project (N=4394).
+service SeatCapacityService {
+  rpc GetAvailability (GetAvailabilityRequest) returns (AvailabilityResponse);
+  rpc ListAvailability (ListAvailabilityRequest) returns (ListAvailabilityResponse);
+  rpc ReserveSeats (ReserveSeatsRequest) returns (CapacityChangeResponse);
+  rpc AdjustReservation (AdjustReservationRequest) returns (CapacityChangeResponse);
+  rpc ReleaseSeats (ReleaseSeatsRequest) returns (CapacityChangeResponse);
+  rpc ResetCapacity (ResetCapacityRequest) returns (ListAvailabilityResponse);
+}
+
+message GetAvailabilityRequest {
+  string resource_id = 1;
+}
+
+message ListAvailabilityRequest {}
+
+message AvailabilityResponse {
+  string resource_id = 1;
+  string course_name = 2;
+  int32 initial_capacity = 3;
+  int32 available_seats = 4;
+  int32 reserved_seats = 5;
+}
+
+message ListAvailabilityResponse {
+  repeated AvailabilityResponse resources = 1;
+}
+
+message ReserveSeatsRequest {
+  string enrolment_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message AdjustReservationRequest {
+  string enrolment_id = 1;
+  string new_resource_id = 2;
+  int32 new_seats = 3;
+}
+
+message ReleaseSeatsRequest {
+  string enrolment_id = 1;
+}
+
+message CapacityChangeResponse {
+  bool success = 1;
+  string enrolment_id = 2;
+  string resource_id = 3;
+  int32 reserved_seats_for_enrolment = 4;
+  int32 available_seats = 5;
+  string message = 6;
+}
+
+message ResetCapacityRequest {}

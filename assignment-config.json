@@ -1,0 +1,43 @@
+{
+  "studentId": "2124393",
+  "assignmentNumber": 4394,
+  "project": "Training: Enrolment / Seat capacity",
+  "namespace": "scm-4394",
+  "services": {
+    "serviceA": {
+      "name": "enrolment-service",
+      "imageName": "scm-4394-enrolment",
+      "role": "Transactions (REST, SOAP, WebSocket)",
+      "defaultPort": 8000
+    },
+    "serviceB": {
+      "name": "seat-capacity-service",
+      "imageName": "scm-4394-capacity",
+      "role": "Resource availability (gRPC)",
+      "defaultPort": 50051
+    }
+  },
+  "businessRules": {
+    "description": "One active enrolment per team per course; no more than 5 seats per enrolment.",
+    "maxActiveEnrolmentsPerTeamPerCourse": 1,
+    "maxSeatsPerEnrolment": 5,
+    "minSeatsPerEnrolment": 1
+  },
+  "initialResources": [
+    {
+      "resourceId": "4394-R1",
+      "courseName": "Course 4394-R1",
+      "initialCapacity": 4414
+    },
+    {
+      "resourceId": "4394-R2",
+      "courseName": "Course 4394-R2",
+      "initialCapacity": 4419
+    },
+    {
+      "resourceId": "4394-R3",
+      "courseName": "Course 4394-R3",
+      "initialCapacity": 4424
+    }
+  ]
+}

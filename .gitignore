@@ -5,3 +5,8 @@ obj/
 *.suo
 TestResults/
 *.log
+.env
+.env.*
+*.secret
+*.key
+secrets/

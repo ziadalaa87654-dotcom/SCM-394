@@ -1,14 +1,17 @@
 using Grpc.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Scm4394.Capacity.V1;
 using Scm4394.ServiceA.Clients;
 using Scm4394.ServiceA.Models;
 using Scm4394.ServiceA.Store;
+using Scm4394.ServiceA.WebSockets;
 using Scm4394.Shared;
 
 namespace Scm4394.ServiceA.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/enrolments")]
 [Produces("application/json")]
 public sealed class EnrolmentsController : ControllerBase
@@ -17,17 +20,42 @@ public sealed class EnrolmentsController : ControllerBase
     private readonly ISeatCapacityClient _capacityClient;
     private readonly AssignmentConfig _config;
     private readonly ILogger<EnrolmentsController> _logger;
+    private readonly IEnrolmentEventNotifier _notifier;
 
     public EnrolmentsController(
         EnrolmentStore store,
         ISeatCapacityClient capacityClient,
         AssignmentConfig config,
-        ILogger<EnrolmentsController> logger)
+        ILogger<EnrolmentsController> logger,
+        IEnrolmentEventNotifier? notifier = null)
     {
         _store = store;
         _capacityClient = capacityClient;
         _config = config;
         _logger = logger;
+        _notifier = notifier ?? NullEnrolmentEventNotifier.Instance;
+    }
+
+    private async Task NotifySubscribersAsync(EnrolmentRecord record, string eventType, CancellationToken ct)
+    {
+        var notification = new EnrolmentEventNotification(
+            Type: "event",
+            TransactionId: record.Id,
+            ResourceId: record.CourseId,
+            EventType: eventType,
+            RemainingCapacity: record.RemainingCapacity,
+            Seats: record.Seats,
+            TeamId: record.TeamId,
+            Timestamp: DateTimeOffset.UtcNow);
+
+        try
+        {
+            await _notifier.NotifyAsync(notification, ct);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to notify WebSocket subscribers for {TransactionId}.", record.Id);
+        }
     }
 
     private bool ValidateSeatRange(int seats, out IActionResult? errorResult)
@@ -91,6 +119,8 @@ public sealed class EnrolmentsController : ControllerBase
                 now,
                 now));
 
+            await NotifySubscribersAsync(saved, "CREATED", ct);
+
             return CreatedAtAction(nameof(GetById), new { enrolmentId = saved.Id }, saved.ToResponse());
         }
         finally
@@ -140,7 +170,10 @@ public sealed class EnrolmentsController : ControllerBase
 
     /// <summary>Update an active enrolment and adjust seat reservation via Service B (gRPC).</summary>
     [HttpPut("{enrolmentId}")]
+    [Authorize(Roles = "admin")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -193,6 +226,28 @@ public sealed class EnrolmentsController : ControllerBase
                 UpdatedAt = DateTimeOffset.UtcNow
             });
 
+            if (!string.Equals(existing.CourseId, updated.CourseId, StringComparison.Ordinal))
+            {
+                try
+                {
+                    var oldCourseAvailability = await _capacityClient.GetAvailabilityAsync(existing.CourseId, ct);
+                    await NotifySubscribersAsync(
+                        updated with
+                        {
+                            CourseId = existing.CourseId,
+                            RemainingCapacity = oldCourseAvailability.AvailableSeats
+                        },
+                        "UPDATED",
+                        ct);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Could not fetch updated availability for previous course {CourseId}.", existing.CourseId);
+                }
+            }
+
+            await NotifySubscribersAsync(updated, "UPDATED", ct);
+
             return Ok(updated.ToResponse());
         }
         finally
@@ -203,7 +258,10 @@ public sealed class EnrolmentsController : ControllerBase
 
     /// <summary>Cancel an enrolment and release seats via Service B (gRPC).</summary>
     [HttpDelete("{enrolmentId}")]
+    [Authorize(Roles = "admin")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status503ServiceUnavailable)]
@@ -240,6 +298,8 @@ public sealed class EnrolmentsController : ControllerBase
                 RemainingCapacity = capResult.AvailableSeats,
                 UpdatedAt = DateTimeOffset.UtcNow
             });
+
+            await NotifySubscribersAsync(cancelled, "CANCELLED", ct);
 
             return Ok(cancelled.ToResponse());
         }

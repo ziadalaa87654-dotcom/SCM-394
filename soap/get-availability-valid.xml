@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:avail="http://scm4394.training.local/soap/availability">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <avail:GetCourseAvailability>
+      <avail:resourceId>4394-R1</avail:resourceId>
+    </avail:GetCourseAvailability>
+  </soapenv:Body>
+</soapenv:Envelope>

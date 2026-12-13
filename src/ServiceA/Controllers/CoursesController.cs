@@ -1,4 +1,5 @@
 using Grpc.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Scm4394.ServiceA.Clients;
 using Scm4394.ServiceA.Models;
@@ -6,6 +7,7 @@ using Scm4394.ServiceA.Models;
 namespace Scm4394.ServiceA.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/courses")]
 [Produces("application/json")]
 public sealed class CoursesController : ControllerBase

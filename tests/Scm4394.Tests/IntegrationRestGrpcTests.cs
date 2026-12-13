@@ -1,5 +1,7 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Grpc.Net.Client;
@@ -63,17 +65,26 @@ public sealed class IntegrationRestGrpcTests
         var channel = GrpcChannel.ForAddress("http://localhost", new GrpcChannelOptions { HttpHandler = outageHandler });
         var grpcStub = new SeatCapacityService.SeatCapacityServiceClient(channel);
 
+        var signingKey = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         var factoryA = new WebApplicationFactory<ServiceAEntryPoint>()
-            .WithWebHostBuilder(b => b.ConfigureServices(s =>
+            .WithWebHostBuilder(b =>
             {
-                if (customConfig is not null)
+                TestServiceHarness.ConfigureTestJwt(b, signingKey);
+                b.ConfigureServices(s =>
                 {
-                    s.AddSingleton(customConfig);
-                }
-                s.AddSingleton(grpcStub);
-            }));
+                    if (customConfig is not null)
+                    {
+                        s.AddSingleton(customConfig);
+                    }
+                    s.AddSingleton(grpcStub);
+                });
+            });
 
-        return (factoryB, factoryA, factoryA.CreateClient(), outageHandler);
+        var client = factoryA.CreateClient();
+        var adminToken = TestServiceHarness.MintJwtToken(signingKey, role: "admin", subject: "integration-admin");
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", adminToken);
+
+        return (factoryB, factoryA, client, outageHandler);
     }
 
     [Fact]

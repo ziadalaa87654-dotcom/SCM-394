@@ -1,4 +1,5 @@
 using Grpc.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Scm4394.ServiceA.Clients;
 using Scm4394.ServiceA.Models;
@@ -27,6 +28,7 @@ public sealed class SystemController : ControllerBase
 
     /// <summary>Service health check and assignment metadata.</summary>
     [HttpGet("/health")]
+    [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public IActionResult Health() => Ok(new
     {
@@ -39,7 +41,10 @@ public sealed class SystemController : ControllerBase
 
     /// <summary>Reset all enrolments and Service B capacities to initial seed data.</summary>
     [HttpPost("/api/reset")]
+    [Authorize(Roles = "admin")]
     [ProducesResponseType(typeof(ResetResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status503ServiceUnavailable)]
     public async Task<IActionResult> Reset(CancellationToken ct)
     {

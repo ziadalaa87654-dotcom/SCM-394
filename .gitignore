@@ -5,6 +5,8 @@ obj/
 *.suo
 TestResults/
 *.log
+!evidence/*.log
+!evidence/**/*.log
 .env
 .env.*
 *.secret

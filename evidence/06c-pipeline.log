@@ -1,0 +1,450 @@
+﻿
+[2026-12-15 16:33:27] Starting automated CI/CD pipeline in C:\Users\user\Desktop\SCM-4394
+[2026-12-15 16:33:27] WARNING: Working tree has uncommitted changes (pass -AllowDirty to suppress). Continuing with HEAD 2a59a22.
+[2026-12-15 16:33:27] Git commit: 2a59a22 | Version tag: 1.0.0-2a59a22
+[2026-12-15 16:33:27] === STAGE: Restore & Build ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> C:\Users\user\Desktop\SCM-4394\src\Shared\bin\Release\net8.0\Shared.dll
+  ServiceA -> C:\Users\user\Desktop\SCM-4394\src\ServiceA\bin\Release\net8.0\ServiceA.dll
+  ServiceB -> C:\Users\user\Desktop\SCM-4394\src\ServiceB\bin\Release\net8.0\ServiceB.dll
+  Scm4394.Tests -> C:\Users\user\Desktop\SCM-4394\tests\Scm4394.Tests\bin\Release\net8.0\Scm4394.Tests.dll
+  Scm4394.Clients -> C:\Users\user\Desktop\SCM-4394\clients\Scm4394.Clients\bin\Release\net8.0\Scm4394.Clients.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.17
+[2026-12-15 16:33:29] === STAGE: Automated Tests ===
+Test run for C:\Users\user\Desktop\SCM-4394\tests\Scm4394.Tests\bin\Release\net8.0\Scm4394.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.05]   Discovering: Scm4394.Tests
+[xUnit.net 00:00:00.07]   Discovered:  Scm4394.Tests
+[xUnit.net 00:00:00.07]   Starting:    Scm4394.Tests
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 4 seat(s) on 4394-R1 for enrolment ENR-100 (remaining=4410)
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [AlreadyExists]: Reservation already exists for enrolment 'ENR-100'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'AlreadyExists' with detail 'Reservation already exists for enrolment 'ENR-100'.' raised.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-100 to 2 seat(s) on 4394-R1 (remaining=4412)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-100 to 3 seat(s) on 4394-R2 (remaining=4416)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-100 on 4394-R2 (remaining=4419)
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReleaseSeats rejected [FailedPrecondition]: Duplicate release rejected: enrolment 'ENR-100' was already released.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Duplicate release rejected: enrolment 'ENR-100' was already released.' raised.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      GetAvailability rejected [NotFound]: Unknown resource_id 'UNKNOWN'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'NotFound' with detail 'Unknown resource_id 'UNKNOWN'.' raised.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [InvalidArgument]: seats must be greater than 0.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'InvalidArgument' with detail 'seats must be greater than 0.' raised.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-1 (remaining=1)
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [FailedPrecondition]: Insufficient capacity on '4394-R1': requested 2, available 1.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity on '4394-R1': requested 2, available 1.' raised.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+  Passed Scm4394.Tests.Task5SecurityTests.ProductionMode_WithoutJwtSigningKey_FailsFast [86 ms]
+  Passed Scm4394.Tests.ServiceBGrpcTests.ReserveAdjustRelease_AndPreventDuplicateRelease [220 ms]
+  Passed Scm4394.Tests.ServiceBGrpcTests.SeedData_And_Availability_MatchConfig [31 ms]
+  Passed Scm4394.Tests.ServiceBGrpcTests.InvalidRequests_AreRejected_AndStateUnchanged [10 ms]
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client 92d5cf94822e4407a08d5ec97c0e26bf connected.
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client fa01026de2f54550ad22b57bfebfe473 connected.
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client 92d5cf94822e4407a08d5ec97c0e26bf disconnected.
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client 3e44ce4c935540fca299ec6debcaa924 connected.
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client 3e44ce4c935540fca299ec6debcaa924 disconnected.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      GetAvailability rejected [NotFound]: Unknown resource_id 'NO-SUCH-COURSE'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'NotFound' with detail 'Unknown resource_id 'NO-SUCH-COURSE'.' raised.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=1)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4411)
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4411)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 2 seat(s) on 4394-R2 for enrolment ENR-0001 (remaining=4417)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-0001 to 5 seat(s) on 4394-R1 (remaining=4409)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-0001 to 4 seat(s) on 4394-R2 (remaining=4415)
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReserveSeats failed for ENR-0002: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-0001 on 4394-R2 (remaining=4419)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-0001 on 4394-R1 (remaining=4414)
+info: Scm4394.ServiceA.WebSockets.WebSocketSubscriptionManager[0]
+      WebSocket client fa01026de2f54550ad22b57bfebfe473 disconnected.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-0001 to 5 seat(s) on 4394-R1 (remaining=4409)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-0001 to 2 seat(s) on 4394-R2 (remaining=4417)
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      AdjustReservation failed for ENR-0001: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReleaseSeats failed for ENR-0001: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-0001 on 4394-R2 (remaining=4419)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reset all course capacities to initial seed values.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=1)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=1)
+  Passed Scm4394.Tests.ServiceBGrpcTests.InsufficientCapacity_IsRejected_AndStateUnchanged [8 ms]
+  Passed Scm4394.Tests.Task5SecurityTests.WebSocketHandshake_RequiresValidJwt_ViaHeaderOrQueryString [282 ms]
+  Passed Scm4394.Tests.Task5SecurityTests.PutAndDelete_Return403ForNonAdmin_AndSucceedForAdmin [64 ms]
+  Passed Scm4394.Tests.Task4WebSocketTests.WebSocket_ValidatesSubscription_AndEmitsCreateUpdateCancelOnSameConnection [435 ms]
+  Passed Scm4394.Tests.Task7VerificationTests.GrpcOutage_Returns503_AndRecoveryShowsStateUnchanged [482 ms]
+  Passed Scm4394.Tests.IntegrationRestGrpcTests.RestCrudLifecycle_And_Reset_WorkAcrossGrpc [482 ms]
+  Passed Scm4394.Tests.Task5SecurityTests.RestEndpoints_ValidateSignatureExpiryIssuerAndAudience [61 ms]
+  Passed Scm4394.Tests.Task3SoapTests.Wsdl_IsExposed_AndDescribesSoap11AvailabilityContract [508 ms]
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [FailedPrecondition]: Insufficient capacity on '4394-R1': requested 2, available 1.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [FailedPrecondition]: Insufficient capacity on '4394-R1': requested 2, available 1.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity on '4394-R1': requested 2, available 1.' raised.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReserveSeats failed for ENR-0002: Insufficient capacity on '4394-R1': requested 2, available 1.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity on '4394-R1': requested 2, available 1.' raised.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReserveSeats failed for ENR-0002: Insufficient capacity on '4394-R1': requested 2, available 1.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReserveSeats failed for ENR-0003: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      AdjustReservation rejected [FailedPrecondition]: Insufficient capacity on '4394-R1': additional 2 requested, available 1.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      AdjustReservation failed for ENR-0001: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity on '4394-R1': additional 2 requested, available 1.' raised.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      AdjustReservation failed for ENR-0001: Insufficient capacity on '4394-R1': additional 2 requested, available 1.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReleaseSeats failed for ENR-0001: Error starting gRPC call. HttpRequestException: Simulated Service B gRPC outage.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 2 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4412)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 5 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4409)
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      GetAvailability rejected [NotFound]: Unknown resource_id 'INVALID-999'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'NotFound' with detail 'Unknown resource_id 'INVALID-999'.' raised.
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      ReserveSeats rejected [NotFound]: Unknown resource_id '4394-R99'.
+warn: Scm4394.ServiceA.Soap.SeatAvailabilitySoapService[0]
+      SOAP availability call failed [NotFound] for resource 'INVALID-999': Unknown resource_id 'INVALID-999'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'NotFound' with detail 'Unknown resource_id '4394-R99'.' raised.
+warn: Scm4394.ServiceA.Controllers.EnrolmentsController[0]
+      ReserveSeats failed for ENR-0002: Unknown resource_id '4394-R99'.
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Adjusted enrolment ENR-0001 to 4 seat(s) on 4394-R1 (remaining=4410)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-0001 on 4394-R1 (remaining=4414)
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 3 seat(s) on 4394-R2 for enrolment ENR-0001 (remaining=4416)
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 4 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4410)
+warn: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      GetAvailability rejected [NotFound]: Unknown resource_id 'INVALID-SOAP-ID'.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'NotFound' with detail 'Unknown resource_id 'INVALID-SOAP-ID'.' raised.
+warn: Scm4394.ServiceA.Soap.SeatAvailabilitySoapService[0]
+      SOAP availability call failed [NotFound] for resource 'INVALID-SOAP-ID': Unknown resource_id 'INVALID-SOAP-ID'.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/availability
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /soap/availability
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 1 seat(s) on 4394-R1 for enrolment ENR-0001 (remaining=4413)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 5 seat(s) on 4394-R1 for enrolment ENR-0002 (remaining=4408)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Released seats for enrolment ENR-0001 on 4394-R1 (remaining=4409)
+info: Scm4394.ServiceB.Services.SeatCapacityGrpcService[0]
+      Reserved 2 seat(s) on 4394-R1 for enrolment ENR-0003 (remaining=4407)
+[xUnit.net 00:00:00.88]   Finished:    Scm4394.Tests
+  Passed Scm4394.Tests.Task7VerificationTests.InsufficientCapacity_OnCreateAndUpdate_LeavesStateUnchanged [63 ms]
+  Passed Scm4394.Tests.IntegrationRestGrpcTests.InsufficientCapacity_And_GrpcOutage_LeaveStateUnchanged [66 ms]
+  Passed Scm4394.Tests.IntegrationRestGrpcTests.BusinessRules_And_ValidationBoundaries_AreEnforced [36 ms]
+  Passed Scm4394.Tests.Task7VerificationTests.JwtRejection_And_RoleRestrictions_LeaveStateUnchanged [49 ms]
+  Passed Scm4394.Tests.Task3SoapTests.Soap_ReturnsSoapFault_ForInvalidResourceId [122 ms]
+  Passed Scm4394.Tests.Task3SoapTests.Soap_ReflectsRestTransaction_AndRemainsInternalWithoutJwt [42 ms]
+  Passed Scm4394.Tests.Task7VerificationTests.SoapListAvailability_And_Fault_LeaveStateUnchanged [88 ms]
+  Passed Scm4394.Tests.Task7VerificationTests.BusinessRuleBoundaries_FailedOperations_LeaveStateUnchanged [69 ms]
+  Passed Scm4394.Tests.IntegrationRestGrpcTests.SeedCourses_And_SwaggerOpenApi_AreServed [187 ms]
+
+Test Run Successful.
+Total tests: 21
+     Passed: 21
+ Total time: 1.1926 Seconds
+[2026-12-15 16:33:31] === STAGE: Build Docker Images (1.0.0-2a59a22) ===
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 962B done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.6s
+System.Management.Automation.RemoteException
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+System.Management.Automation.RemoteException
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#4 DONE 0.4s
+System.Management.Automation.RemoteException
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#5 DONE 0.5s
+System.Management.Automation.RemoteException
+#6 [internal] load .dockerignore
+#6 transferring context: 145B done
+#6 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [internal] load build context
+#7 transferring context: 17.91kB done
+#7 DONE 0.0s
+System.Management.Automation.RemoteException
+#8 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#8 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#8 DONE 0.0s
+System.Management.Automation.RemoteException
+#9 [final 1/4] FROM mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+#9 resolve mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 0.0s done
+#9 DONE 0.0s
+System.Management.Automation.RemoteException
+#10 [build  8/10] COPY src/ServiceB/ src/ServiceB/
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 [final 2/4] WORKDIR /app
+#11 CACHED
+System.Management.Automation.RemoteException
+#12 [build  6/10] RUN dotnet restore src/ServiceB/ServiceB.csproj
+#12 CACHED
+System.Management.Automation.RemoteException
+#13 [build  5/10] COPY src/ServiceB/ServiceB.csproj src/ServiceB/
+#13 CACHED
+System.Management.Automation.RemoteException
+#14 [build  2/10] WORKDIR /src
+#14 CACHED
+System.Management.Automation.RemoteException
+#15 [build 10/10] RUN dotnet publish src/ServiceB/ServiceB.csproj -c Release -o /app/publish --no-restore
+#15 CACHED
+System.Management.Automation.RemoteException
+#16 [build  4/10] COPY src/Shared/Shared.csproj src/Shared/
+#16 CACHED
+System.Management.Automation.RemoteException
+#17 [build  7/10] COPY src/Shared/ src/Shared/
+#17 CACHED
+System.Management.Automation.RemoteException
+#18 [final 3/4] COPY --from=build /app/publish ./
+#18 CACHED
+System.Management.Automation.RemoteException
+#19 [build  9/10] COPY assignment-config.json assignment-config.json
+#19 CACHED
+System.Management.Automation.RemoteException
+#20 [build  3/10] COPY protos/seat_capacity.proto protos/seat_capacity.proto
+#20 CACHED
+System.Management.Automation.RemoteException
+#21 [final 4/4] COPY assignment-config.json /app/assignment-config.json
+#21 CACHED
+System.Management.Automation.RemoteException
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:0c2565efe3726588a862c576a3ac146309a47f860b16be5f38081deacb480b0c done
+#22 exporting config sha256:5d17003597d027ca0b075c02276d4641ac58aff7e459efc2562ebb9ad443be91 done
+#22 exporting attestation manifest sha256:eb156895548b5293622fcfd8c9564e0f880cc880ade97252138ca8370dfa8c3f done
+#22 exporting manifest list sha256:64916db626c76e79da6c6d798a9c6619fd8ea0b52ec35237f52194ddbca10509 done
+#22 naming to docker.io/library/scm-4394-capacity:1.0.0-2a59a22 done
+#22 unpacking to docker.io/library/scm-4394-capacity:1.0.0-2a59a22
+#22 unpacking to docker.io/library/scm-4394-capacity:1.0.0-2a59a22 done
+#22 DONE 0.1s
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.07kB done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.2s
+System.Management.Automation.RemoteException
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+System.Management.Automation.RemoteException
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#4 DONE 0.1s
+System.Management.Automation.RemoteException
+#5 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#5 DONE 0.1s
+System.Management.Automation.RemoteException
+#6 [internal] load .dockerignore
+#6 transferring context: 145B done
+#6 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [internal] load build context
+#7 transferring context: 59.95kB done
+#7 DONE 0.0s
+System.Management.Automation.RemoteException
+#8 [final 1/4] FROM mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+#8 resolve mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 0.0s done
+#8 DONE 0.0s
+System.Management.Automation.RemoteException
+#9 [build  1/10] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#9 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#9 DONE 0.0s
+System.Management.Automation.RemoteException
+#10 [build 10/10] RUN dotnet publish src/ServiceA/ServiceA.csproj -c Release -o /app/publish --no-restore
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 [build  7/10] COPY src/Shared/ src/Shared/
+#11 CACHED
+System.Management.Automation.RemoteException
+#12 [build  4/10] COPY src/Shared/Shared.csproj src/Shared/
+#12 CACHED
+System.Management.Automation.RemoteException
+#13 [build  5/10] COPY src/ServiceA/ServiceA.csproj src/ServiceA/
+#13 CACHED
+System.Management.Automation.RemoteException
+#14 [build  2/10] WORKDIR /src
+#14 CACHED
+System.Management.Automation.RemoteException
+#15 [build  9/10] COPY assignment-config.json assignment-config.json
+#15 CACHED
+System.Management.Automation.RemoteException
+#16 [build  6/10] RUN dotnet restore src/ServiceA/ServiceA.csproj
+#16 CACHED
+System.Management.Automation.RemoteException
+#17 [final 3/4] COPY --from=build /app/publish ./
+#17 CACHED
+System.Management.Automation.RemoteException
+#18 [build  8/10] COPY src/ServiceA/ src/ServiceA/
+#18 CACHED
+System.Management.Automation.RemoteException
+#19 [final 2/4] WORKDIR /app
+#19 CACHED
+System.Management.Automation.RemoteException
+#20 [build  3/10] COPY protos/seat_capacity.proto protos/seat_capacity.proto
+#20 CACHED
+System.Management.Automation.RemoteException
+#21 [final 4/4] COPY assignment-config.json /app/assignment-config.json
+#21 CACHED
+System.Management.Automation.RemoteException
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:77ff9f40ec5a000c63b83b3af7b1bcc66aa1fbc0ffc001829d34779e7df5ee40 done
+#22 exporting config sha256:7de489ea6474c85f1de6b533fd6f581414d93abf5b38139c2891d2c8b10fedd2 done
+#22 exporting attestation manifest sha256:d7ff60fd3510bb90e2d348633c0f86ec5b72b864a19156bbec003accfaf6c0e1 done
+#22 exporting manifest list sha256:edd0a4f7571438cd4b96b3a0406be923320521b9475ed3f33e933fb3ceb01871
+#22 exporting manifest list sha256:edd0a4f7571438cd4b96b3a0406be923320521b9475ed3f33e933fb3ceb01871 done
+#22 naming to docker.io/library/scm-4394-enrolment:1.0.0-2a59a22 done
+#22 unpacking to docker.io/library/scm-4394-enrolment:1.0.0-2a59a22 done
+#22 DONE 0.1s
+[2026-12-15 16:33:34] === STAGE: Load Images into Cluster ===
+Using local Docker daemon shared with Kubernetes (Docker Desktop).
+[2026-12-15 16:33:34] === STAGE: Deploy to Kubernetes (scm-4394) ===
+namespace/scm-4394 unchanged
+secret/scm-4394-jwt-secret unchanged
+deployment.apps/seat-capacity-service unchanged
+service/seat-capacity-service unchanged
+deployment.apps/enrolment-service configured
+service/enrolment-service unchanged
+deployment.apps/seat-capacity-service image updated
+deployment.apps/enrolment-service image updated
+Waiting for deployment "seat-capacity-service" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "seat-capacity-service" rollout to finish: 1 old replicas are pending termination...
+deployment "seat-capacity-service" successfully rolled out
+Waiting for deployment "enrolment-service" rollout to finish: 1 old replicas are pending termination...
+deployment "enrolment-service" successfully rolled out
+NAME                                         READY   STATUS        RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/enrolment-service-867f4dfcf9-k55fb       1/1     Terminating   0          56s   10.244.0.12   desktop-control-plane   <none>           <none>
+pod/enrolment-service-86cc77c467-xpwjs       1/1     Running       0          6s    10.244.0.14   desktop-control-plane   <none>           <none>
+pod/seat-capacity-service-5c4c7f6888-zw8ch   0/1     Completed     0          62s   10.244.0.10   desktop-control-plane   <none>           <none>
+pod/seat-capacity-service-69676bfbcf-q877x   1/1     Running       0          6s    10.244.0.13   desktop-control-plane   <none>           <none>
+
+NAME                            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/enrolment-service       NodePort    10.96.135.214   <none>        8000:30800/TCP   12m   app=enrolment-service
+service/seat-capacity-service   ClusterIP   10.96.147.110   <none>        50051/TCP        12m   app=seat-capacity-service
+[2026-12-15 16:33:41] Pipeline completed successfully for commit 2a59a22 (1.0.0-2a59a22).

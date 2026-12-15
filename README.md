@@ -33,7 +33,35 @@ Stored in `assignment-config.json`:
 - `Jenkinsfile` & `scripts/` — token generator, Docker verifier, Kubernetes rollout script, and CI/CD pipeline script.
 - `clients/Scm4394.Clients` — .NET 8 console client demonstrating Tasks 3, 4, and 5.
 - `tests/Scm4394.Tests` — xUnit integration, gRPC, SOAP, WebSocket, security, and state-preservation tests.
-- `evidence/` — captured test and execution logs.
+- `evidence/` — captured test/execution logs (`evidence/*.log`) and labelled screenshots (`evidence/screenshots/*.png`).
+
+---
+
+## Dependency Versions
+
+- **Runtime / SDK:** `.NET 8.0` (`mcr.microsoft.com/dotnet/sdk:8.0`, `mcr.microsoft.com/dotnet/aspnet:8.0`)
+- **Shared (`src/Shared/Shared.csproj`):**
+  - `Google.Protobuf` `3.28.2`
+  - `Grpc.Core.Api` `2.66.0`
+  - `Grpc.Net.Client` `2.66.0`
+  - `Grpc.Tools` `2.66.0`
+- **Service B (`src/ServiceB/ServiceB.csproj`):**
+  - `Grpc.AspNetCore` `2.66.0`
+- **Service A (`src/ServiceA/ServiceA.csproj`):**
+  - `CoreWCF.Http` `1.9.2`
+  - `CoreWCF.Primitives` `1.9.2`
+  - `Microsoft.AspNetCore.Authentication.JwtBearer` `8.0.10`
+  - `Swashbuckle.AspNetCore` `6.9.0`
+  - `Microsoft.IdentityModel.Tokens` `8.19.1`
+  - `Microsoft.IdentityModel.JsonWebTokens` `8.19.1`
+  - `Microsoft.IdentityModel.Protocols` `8.19.1`
+  - `Microsoft.IdentityModel.Protocols.OpenIdConnect` `8.19.1`
+  - `System.IdentityModel.Tokens.Jwt` `8.19.1`
+- **Tests (`tests/Scm4394.Tests/Scm4394.Tests.csproj`):**
+  - `Microsoft.AspNetCore.Mvc.Testing` `8.0.10`
+  - `Microsoft.NET.Test.Sdk` `17.11.1`
+  - `xunit` `2.9.2`
+  - `xunit.runner.visualstudio` `2.8.2`
 
 ---
 
@@ -238,3 +266,10 @@ Covers REST CRUD, business-rule boundaries (`1..5` seats, max 1 active enrolment
    dotnet test tests\Scm4394.Tests\Scm4394.Tests.csproj --filter "FullyQualifiedName~Task7VerificationTests"
    ```
 3. Optionally rebuild and redeploy to Kubernetes via `.\scripts\ci-cd-pipeline.ps1 -AllowDirty`.
+
+---
+
+## Sources of External Code
+
+- All application, test, client, container, Kubernetes, and automation code in this repository was written specifically for this assignment.
+- Official frameworks and libraries are consumed via NuGet and container base images listed under **Dependency Versions** above (Microsoft ASP.NET Core / .NET 8, gRPC for .NET, CoreWCF, Swashbuckle/Swagger, Microsoft IdentityModel JWT, and xUnit). No external assignment solutions or third-party code snippets were copied.

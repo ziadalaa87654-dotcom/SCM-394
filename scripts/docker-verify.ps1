@@ -25,16 +25,23 @@ try {
     $containerA = "scm-4394-enrolment"
     $containerB = "scm-4394-capacity"
 
-    Write-Host "=== 1. Building version-tagged Docker images ($VersionTag) ==="
-    docker build -f src/ServiceB/Dockerfile -t $imageB .
-    if ($LASTEXITCODE -ne 0) { throw "Docker build failed for Service B." }
+    Write-Output "=== 1. Building version-tagged Docker images ($VersionTag) ==="
+    $prevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        docker build --progress=plain -f src/ServiceB/Dockerfile -t $imageB . 2>&1 | ForEach-Object { $_.ToString() }
+        if ($LASTEXITCODE -ne 0) { throw "Docker build failed for Service B." }
 
-    docker build -f src/ServiceA/Dockerfile -t $imageA .
-    if ($LASTEXITCODE -ne 0) { throw "Docker build failed for Service A." }
+        docker build --progress=plain -f src/ServiceA/Dockerfile -t $imageA . 2>&1 | ForEach-Object { $_.ToString() }
+        if ($LASTEXITCODE -ne 0) { throw "Docker build failed for Service A." }
+    }
+    finally {
+        $ErrorActionPreference = $prevPref
+    }
 
     docker images --filter "reference=scm-4394-*"
 
-    Write-Host "`n=== 2. Creating bridge network and starting containers ==="
+    Write-Output "`n=== 2. Creating bridge network and starting containers ==="
     docker rm -f $containerA $containerB 2>$null | Out-Null
     $netExists = docker network ls --filter "name=^${network}$" --format "{{.Name}}"
     if (-not $netExists) {
@@ -57,7 +64,7 @@ try {
         $imageA | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Failed to start $containerA." }
 
-    Write-Host "Waiting for Service A /health..."
+    Write-Output "Waiting for Service A /health..."
     $healthy = $false
     for ($i = 0; $i -lt 30; $i++) {
         try {
@@ -76,22 +83,22 @@ try {
         throw "Service A did not become healthy within 30 seconds."
     }
 
-    Write-Host "`n=== 3. Verifying interservice communication (Service A -> Service B gRPC) ==="
+    Write-Output "`n=== 3. Verifying interservice communication (Service A -> Service B gRPC) ==="
     $adminToken = & "$PSScriptRoot\generate-token.ps1" -Role admin
     $headers = @{ Authorization = "Bearer $adminToken"; "Content-Type" = "application/json" }
 
     # Reset state across both services via gRPC
     $resetResp = Invoke-RestMethod -Method Post -Uri "http://localhost:8000/api/reset" -Headers $headers
-    Write-Host "Reset OK: $($resetResp.message)"
+    Write-Output "Reset OK: $($resetResp.message)"
 
     # Create enrolment in Service A (reserves 3 seats in Service B over gRPC)
     $createBody = '{"team_id":"docker-team-1","course_id":"4394-R1","seats":3}'
     $created = Invoke-RestMethod -Method Post -Uri "http://localhost:8000/api/enrolments" -Headers $headers -Body $createBody
-    Write-Host "Created enrolment $($created.id): remaining_capacity=$($created.remaining_capacity)"
+    Write-Output "Created enrolment $($created.id): remaining_capacity=$($created.remaining_capacity)"
 
     # Query Service B availability via Service A REST
     $course = Invoke-RestMethod -Method Get -Uri "http://localhost:8000/api/courses/4394-R1" -Headers $headers
-    Write-Host "Service A -> Service B GET /api/courses/4394-R1: available_seats=$($course.available_seats), reserved_seats=$($course.reserved_seats)"
+    Write-Output "Service A -> Service B GET /api/courses/4394-R1: available_seats=$($course.available_seats), reserved_seats=$($course.reserved_seats)"
     if ($course.available_seats -ne 4411 -or $course.reserved_seats -ne 3) {
         throw "Unexpected capacity state after enrolment creation."
     }
@@ -103,14 +110,21 @@ try {
         "SOAPAction"   = '"http://scm4394.training.local/soap/availability/ISeatAvailabilitySoapService/GetCourseAvailability"'
     }
     $soapResp = Invoke-WebRequest -UseBasicParsing -Method Post -Uri "http://localhost:8000/soap/availability" -Headers $soapHeaders -Body $soapEnvelope
-    Write-Host "SOAP HTTP $(( [int]$soapResp.StatusCode )) response received ($($soapResp.Content.Length) bytes)."
+    Write-Output "SOAP HTTP $(( [int]$soapResp.StatusCode )) response received ($($soapResp.Content.Length) bytes)."
 
-    Write-Host "`n=== Container logs (tail) ==="
-    docker logs --tail 10 $containerB
-    docker logs --tail 10 $containerA
+    Write-Output "`n=== Container logs (tail) ==="
+    $prevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        docker logs --tail 10 $containerB 2>&1 | ForEach-Object { $_.ToString() }
+        docker logs --tail 10 $containerA 2>&1 | ForEach-Object { $_.ToString() }
+    }
+    finally {
+        $ErrorActionPreference = $prevPref
+    }
 
     if (-not $KeepRunning) {
-        Write-Host "`n=== Cleaning up test containers ==="
+        Write-Output "`n=== Cleaning up test containers ==="
         docker rm -f $containerA $containerB | Out-Null
     }
 }

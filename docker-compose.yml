@@ -1,0 +1,40 @@
+services:
+  seat-capacity-service:
+    build:
+      context: .
+      dockerfile: src/ServiceB/Dockerfile
+    image: scm-4394-capacity:${IMAGE_TAG:-1.0.0}
+    container_name: scm-4394-capacity
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      GRPC_PORT: "50051"
+      ASSIGNMENT_CONFIG_PATH: /app/assignment-config.json
+    ports:
+      - "50051:50051"
+    networks:
+      - scm-4394-net
+
+  enrolment-service:
+    build:
+      context: .
+      dockerfile: src/ServiceA/Dockerfile
+    image: scm-4394-enrolment:${IMAGE_TAG:-1.0.0}
+    container_name: scm-4394-enrolment
+    depends_on:
+      - seat-capacity-service
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      REST_PORT: "8000"
+      ASSIGNMENT_CONFIG_PATH: /app/assignment-config.json
+      GRPC_TARGET: http://seat-capacity-service:50051
+      JWT_ISSUER: scm-4394-auth
+      JWT_AUDIENCE: scm-4394-api
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY (>=32 chars) in environment before running}
+    ports:
+      - "8000:8000"
+    networks:
+      - scm-4394-net
+
+networks:
+  scm-4394-net:
+    driver: bridge

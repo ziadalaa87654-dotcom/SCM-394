@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scm-4394
+  labels:
+    assignment: scm-4394
+    student-id: "2124393"

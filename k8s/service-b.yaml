@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seat-capacity-service
+  namespace: scm-4394
+  labels:
+    app: seat-capacity-service
+    assignment: scm-4394
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: seat-capacity-service
+  template:
+    metadata:
+      labels:
+        app: seat-capacity-service
+        assignment: scm-4394
+    spec:
+      containers:
+        - name: seat-capacity-service
+          image: scm-4394-capacity:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: grpc
+              containerPort: 50051
+              protocol: TCP
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: GRPC_PORT
+              value: "50051"
+            - name: ASSIGNMENT_CONFIG_PATH
+              value: "/app/assignment-config.json"
+          readinessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seat-capacity-service
+  namespace: scm-4394
+  labels:
+    app: seat-capacity-service
+    assignment: scm-4394
+spec:
+  type: ClusterIP
+  selector:
+    app: seat-capacity-service
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: 50051
+      protocol: TCP
